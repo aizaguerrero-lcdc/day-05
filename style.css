@@ -1,0 +1,178 @@
+/* ==========================================================
+   Design tokens
+   Change these to re-theme the whole page.
+   ========================================================== */
+:root {
+  /* Colours: Theme 1, Teal (default) */
+  --color-page-bg: #f1f7f9;      /* page background */
+  --color-surface: #ffffff;      /* card background */
+  --color-text: #1f2a33;         /* body text */
+  --color-brand: #2b7a8c;        /* header background, h2 headings */
+  --color-on-brand: #ffffff;     /* text on brand background */
+  --color-link: #1d5f6e;         /* links */
+  --color-accent: #b4501f;       /* link hover/focus, focus outline */
+  --color-footer-bg: #1f2a33;    /* footer background */
+  --color-footer-text: #dbe6ea;  /* footer text */
+  --color-shadow: rgba(0, 0, 0, 0.08);
+
+  /* Fonts */
+  --font-body: "Trebuchet MS", Verdana, sans-serif;
+  --font-heading: Georgia, "Times New Roman", serif;
+  --text-small: 0.9rem;
+  --text-base: 1.05rem;
+  --text-large: 1.2rem;
+  --text-xlarge: 2.4rem;
+
+  /* Spacing scale */
+  --space-s: 0.5rem;
+  --space-m: 1.25rem;
+  --space-l: 2rem;
+
+  /* Shape and layout */
+  --radius: 10px;
+  --content-width: 720px;
+  --focus-ring: 3px;
+  --shadow: 0 2px 6px var(--color-shadow);
+}
+
+/* ==========================================================
+   Base
+   ========================================================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-page-bg);
+}
+
+/* Skip link: hidden until it gets keyboard focus */
+.skip-link {
+  position: absolute;
+  left: var(--space-s);
+  top: calc(-1 * var(--space-l) * 2);
+  padding: var(--space-s) var(--space-m);
+  background-color: var(--color-brand);
+  color: var(--color-on-brand);
+  border-radius: var(--radius);
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: var(--space-s);
+  color: var(--color-on-brand);
+}
+
+/* The skip link sits over the header, so its outline uses the on-brand colour */
+.skip-link:focus-visible {
+  outline-color: var(--color-on-brand);
+}
+
+/* Visible keyboard focus on everything focusable */
+:focus-visible {
+  outline: var(--focus-ring) solid var(--color-accent);
+  outline-offset: var(--focus-ring);
+}
+
+/* Centred reading width */
+.container {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 var(--space-m);
+}
+
+.site-header {
+  background-color: var(--color-brand);
+  color: var(--color-on-brand);
+  padding: var(--space-l) 0;
+  text-align: center;
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+}
+
+h1 {
+  margin: 0 0 var(--space-s);
+  font-size: var(--text-xlarge);
+}
+
+.tagline {
+  margin: 0;
+  font-size: var(--text-large);
+}
+
+main.container {
+  padding-top: var(--space-l);
+  padding-bottom: var(--space-l);
+}
+
+.card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius);
+  padding: var(--space-m);
+  margin-bottom: var(--space-l);
+  box-shadow: var(--shadow);
+}
+
+h2 {
+  margin-top: 0;
+  color: var(--color-brand);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  margin-bottom: var(--space-m);
+}
+
+.services {
+  padding-left: var(--space-m);
+}
+
+.services li {
+  margin-bottom: var(--space-s);
+}
+
+a {
+  color: var(--color-link);
+  font-weight: bold;
+}
+
+a:hover,
+a:focus {
+  color: var(--color-accent);
+}
+
+.site-footer {
+  background-color: var(--color-footer-bg);
+  color: var(--color-footer-text);
+  text-align: center;
+  padding: var(--space-m) 0;
+  font-size: var(--text-small);
+}
+
+/* ==========================================================
+   Theme 2: Navy
+   To re-theme, replace the colour tokens in :root above with these.
+
+  --color-page-bg: #f4f5fa;
+  --color-surface: #ffffff;
+  --color-text: #1b1f3b;
+  --color-brand: #1f2f5c;
+  --color-on-brand: #ffffff;
+  --color-link: #2d4a9a;
+  --color-accent: #9a5a00;
+  --color-footer-bg: #11183a;
+  --color-footer-text: #e3e7f5;
+  --color-shadow: rgba(0, 0, 0, 0.08);
+   ========================================================== */
